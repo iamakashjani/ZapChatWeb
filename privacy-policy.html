@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – ZapChat</title>
+<meta name="description" content="Read how ZapChat collects, uses, stores and protects your information. Your privacy, your conversations, your trust.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2315803d'/%3E%3Cpath d='M56 14 28 54h20l-4 32 28-40H52z' fill='%23dcfce7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --mint:#f1fcf5; --mint-2:#dcfce7; --leaf:#86efac; --green:#16a34a; --green-d:#15803d; --forest:#14532d;
+  --ink:#10231a; --muted:#52665b; --line:#e2efe7; --shadow:0 18px 50px -20px rgba(21,128,61,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:"Outfit","Hind Siliguri",system-ui,sans-serif;letter-spacing:-.02em}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3{letter-spacing:0;line-height:1.35}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Header (same as home page) */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.35rem}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--green-d);display:grid;place-items:center;flex:none}
+.logo svg{width:20px;height:20px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav>a{padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:500;font-size:.97rem}
+.nav>a:hover{background:var(--mint);color:var(--forest)}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-left:4px}
+.lang button{border:0;background:transparent;cursor:pointer;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.88rem;color:var(--muted);line-height:1.3}
+.lang button[aria-pressed=true]{background:var(--green-d);color:#fff}
+.menu{position:relative;margin-left:2px}
+.dots{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--forest)}
+.dots:hover,.dots[aria-expanded=true]{background:var(--mint-2)}
+.dots svg{width:20px;height:20px}
+.drop{position:absolute;right:0;top:52px;width:260px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;display:none}
+.drop.open{display:block;animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.drop a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-weight:500}
+.drop a:hover{background:var(--mint)}
+.drop svg{width:18px;height:18px;color:var(--green-d);flex:none}
+.drop hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+
+/* Page hero */
+.phero{background:radial-gradient(900px 380px at 85% 0%,var(--mint-2),transparent 70%),var(--bg);padding:56px 0 40px}
+.phero .wrap{display:flex;gap:28px;align-items:center}
+.shield{width:92px;height:92px;border-radius:26px;background:linear-gradient(145deg,var(--green),var(--forest));display:grid;place-items:center;flex:none;box-shadow:var(--shadow)}
+.shield svg{width:48px;height:48px}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;font-weight:800;color:var(--forest)}
+.sub{margin-top:10px;color:var(--muted);font-size:1.12rem;max-width:34em}
+.chip{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--mint-2);color:var(--forest);font-weight:600;font-size:.92rem}
+
+/* Document layout */
+.docgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;padding:24px 0 40px;align-items:start}
+#toc{position:sticky;top:92px;border:1px solid var(--line);border-radius:20px;padding:14px;background:#fff}
+#toc summary{cursor:pointer;font-weight:700;font-family:Outfit,"Hind Siliguri",sans-serif;color:var(--forest);list-style:none;padding:4px 6px;display:flex;justify-content:space-between}
+#toc summary::-webkit-details-marker{display:none}
+#toc summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--green-d)}
+#toc[open] summary::after{content:"–"}
+.tl{display:flex;flex-direction:column;margin-top:6px;max-height:calc(100vh - 220px);overflow:auto}
+.tl a{padding:6px 10px;border-radius:10px;color:var(--muted);font-size:.9rem;line-height:1.4;border-left:3px solid transparent}
+.tl a:hover{background:var(--mint);color:var(--forest)}
+.tl a.on{background:var(--mint-2);color:var(--forest);font-weight:600;border-left-color:var(--green-d)}
+
+.doc section{padding:34px 0;border-top:1px solid var(--line)}
+.doc section:first-child{border-top:0;padding-top:10px}
+.doc h2{font-size:clamp(1.4rem,2.6vw,1.8rem);line-height:1.25;color:var(--forest);margin-bottom:14px}
+.doc h3{font-size:1.1rem;color:var(--green-d);margin:22px 0 8px}
+.doc p{color:#2c4236;margin-bottom:12px;max-width:44em}
+.doc ul{list-style:none;margin:8px 0 14px;max-width:44em}
+.doc li{position:relative;padding:5px 0 5px 26px;color:#2c4236}
+.doc li::before{content:"";position:absolute;left:4px;top:.95em;width:9px;height:9px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 3px var(--mint-2)}
+.perm{max-width:44em;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:10px 0 14px}
+.perm div{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:14px 18px}
+.perm div+div{border-top:1px solid var(--line)}
+.perm b{color:var(--forest)}
+.perm span{color:#2c4236}
+.callout{max-width:44em;background:var(--mint-2);border-left:5px solid var(--green-d);border-radius:6px 18px 18px 6px;padding:16px 20px;margin:6px 0 16px}
+.callout p{margin:0;color:var(--forest)}
+.callout p+p{margin-top:6px}
+.callout strong{font-size:1.1rem}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:44em;margin:10px 0 16px}
+.contact div{background:#fff;padding:14px 18px}
+.contact small{display:block;color:var(--muted);font-size:.82rem}
+.contact b{font-weight:600;word-break:break-word}
+.contact a{color:var(--green-d);text-decoration:underline;text-underline-offset:3px}
+.pledge{background:var(--forest);color:#fff;border-radius:28px;padding:38px 32px;margin-top:6px}
+.pledge p{color:#d1fae5;max-width:40em}
+.pledge .tag{font-family:Outfit,"Hind Siliguri",sans-serif;font-weight:700;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--leaf);margin:14px 0 8px;line-height:1.3}
+.pledge .sig{color:#fff;font-weight:600;margin:0}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:44px 0 30px;margin-top:30px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot p{color:var(--muted);max-width:22em;margin-top:10px}
+.links{display:flex;gap:44px;flex-wrap:wrap}
+.links div{display:flex;flex-direction:column;gap:8px}
+.links b{font-family:Outfit,"Hind Siliguri",sans-serif;color:var(--forest)}
+.links a{color:var(--muted)}.links a:hover{color:var(--green-d)}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:900px){
+  .nav>a{display:none}
+  .docgrid{grid-template-columns:1fr;gap:10px}
+  #toc{position:static}
+  .tl{max-height:none}
+  .phero{padding-top:36px}
+}
+@media (min-width:901px){#toc summary{display:none}}
+@media (max-width:640px){
+  .phero .wrap{flex-direction:column;align-items:flex-start;gap:18px}
+  .shield{width:72px;height:72px;border-radius:20px}.shield svg{width:38px;height:38px}
+  .perm div{grid-template-columns:1fr;gap:2px}
+  .contact{grid-template-columns:1fr}
+  .pledge{padding:28px 22px}
+}
+@media (max-width:400px){
+  .brand{font-size:1.2rem}
+  .lang button{padding:6px 9px;font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="brand" aria-label="ZapChat home">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="#dcfce7"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></span>
+      ZapChat
+    </a>
+    <div class="nav">
+      <a href="index.html#features" data-bn="ফিচারসমূহ">Features</a>
+      <a href="index.html#screens" data-bn="স্ক্রিনশট">Screenshots</a>
+      <a href="index.html#faq" data-bn="প্রশ্নোত্তর">FAQ</a>
+      <a href="index.html#download" data-bn="ডাউনলোড">Download</a>
+
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bn" aria-pressed="false">বাং</button>
+      </div>
+
+      <div class="menu">
+        <button class="dots" id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+        <nav class="drop" id="menuDrop" aria-label="More">
+          <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10H3z"/></svg><span data-bn="হোম">Home</span></a>
+          <a href="index.html#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span data-bn="ফিচারসমূহ">Features</span></a>
+          <a href="index.html#screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/></svg><span data-bn="স্ক্রিনশট">Screenshots</span></a>
+          <a href="index.html#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg><span data-bn="প্রশ্নোত্তর">FAQ</span></a>
+          <a href="#" data-link="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span data-bn="অ্যাপ ডাউনলোড করুন">Download app</span></a>
+          <a href="#" data-link="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/></svg><span data-bn="সাপোর্ট সেন্টার">Support Center</span></a>
+          <hr>
+          <a href="#" data-link="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span data-bn="প্রাইভেসি পলিসি">Privacy Policy</span></a>
+          <a href="#" data-link="terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg><span data-bn="শর্তাবলি">Terms &amp; Conditions</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="phero">
+  <div class="wrap">
+    <div class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#dcfce7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+    <div>
+      <h1 data-bn="প্রাইভেসি পলিসি">Privacy Policy</h1>
+      <p class="sub" data-bn="আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার ও সুরক্ষা করি, তা এখানে জানুন।">Find out how ZapChat collects, uses and protects your information.</p>
+      <span class="chip"><span data-bn="কার্যকরের তারিখ:">Effective date:</span> <span data-bn="১০ ডিসেম্বর, ২০২৬">December 10, 2026</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap docgrid">
+  <details id="toc" open>
+    <summary data-bn="এই পেজে">On this page</summary>
+    <nav class="tl" id="tocList" aria-label="Contents"></nav>
+  </details>
+
+  <article class="doc">
+
+    <section id="s1">
+      <h2 data-bn="১. আমাদের পরিচিতি (Introduction)">1. Introduction</h2>
+      <p data-bn="ZapChat একটি আধুনিক যোগাযোগ ও মেসেজিং প্ল্যাটফর্ম, যা ZapZop Team দ্বারা পরিচালিত।">ZapChat is a modern communication and messaging platform operated by the ZapZop Team.</p>
+      <p data-bn="আমাদের লক্ষ্য হলো ব্যবহারকারীদের জন্য একটি নিরাপদ, নির্ভরযোগ্য ও ব্যক্তিগত যোগাযোগের পরিবেশ তৈরি করা।">Our goal is to create a safe, reliable and private environment for communication.</p>
+      <p data-bn="ব্যবহারকারীদের ব্যক্তিগত তথ্য, যোগাযোগ এবং গোপনীয়তার সুরক্ষা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ। এই Privacy Policy-তে ব্যাখ্যা করা হয়েছে, আমরা কী ধরনের তথ্য সংগ্রহ করি, কীভাবে ব্যবহার করি, কীভাবে সংরক্ষণ করি এবং কীভাবে সুরক্ষিত রাখি।">Protecting your personal information, conversations and privacy is extremely important to us. This Privacy Policy explains what information we collect, how we use it, how we store it and how we keep it secure.</p>
+      <p data-bn="ZapChat ব্যবহার করার মাধ্যমে আপনি এই Privacy Policy-এর শর্তাবলি সম্পর্কে অবগত হচ্ছেন।">By using ZapChat, you acknowledge that you are aware of the terms of this Privacy Policy.</p>
+    </section>
+
+    <section id="s2">
+      <h2 data-bn="২. আমরা যেসব তথ্য সংগ্রহ করি (Information We Collect)">2. Information we collect</h2>
+      <p data-bn="ZapChat ব্যবহারের সময় আমরা নিম্নলিখিত তথ্য সংগ্রহ ও প্রক্রিয়া করতে পারি:">While you use ZapChat, we may collect and process the following information:</p>
+
+      <h3 data-bn="২.১ অ্যাকাউন্ট সংক্রান্ত তথ্য">2.1 Account information</h3>
+      <ul>
+        <li data-bn="ব্যবহারকারীর নাম।">Username.</li>
+        <li data-bn="ইমেইল ঠিকানা।">Email address.</li>
+        <li data-bn="মোবাইল ফোন নম্বর।">Mobile phone number.</li>
+        <li data-bn="প্রোফাইল ছবি।">Profile picture.</li>
+        <li data-bn="বায়ো এবং প্রোফাইলের অন্যান্য তথ্য।">Bio and other profile details.</li>
+      </ul>
+
+      <h3 data-bn="২.২ যোগাযোগ সংক্রান্ত তথ্য">2.2 Communication information</h3>
+      <ul>
+        <li data-bn="ব্যক্তিগত মেসেজ।">Private messages.</li>
+        <li data-bn="গ্রুপ চ্যাটের তথ্য।">Group chat details.</li>
+        <li data-bn="পাঠানো ছবি ও ভিডিও।">Photos and videos you send.</li>
+        <li data-bn="পাঠানো ফাইল।">Files you send.</li>
+        <li data-bn="ভয়েস মেসেজ।">Voice messages.</li>
+      </ul>
+
+      <h3 data-bn="২.৩ অ্যাকাউন্ট ও নিরাপত্তা সংক্রান্ত তথ্য">2.3 Account and security information</h3>
+      <ul>
+        <li data-bn="লগইন কার্যক্রম।">Login activity.</li>
+        <li data-bn="অ্যাকাউন্টের কার্যকলাপ।">Account activity.</li>
+        <li data-bn="লগইন ইতিহাস।">Login history.</li>
+        <li data-bn="নিরাপত্তা ও প্রযুক্তিগত লগ।">Security and technical logs.</li>
+      </ul>
+    </section>
+
+    <section id="s3">
+      <h2 data-bn="৩. তথ্য সংগ্রহের উদ্দেশ্য (Purpose of Data Collection)">3. Why we collect information</h2>
+      <p data-bn="আমরা ব্যবহারকারীদের তথ্য নিম্নলিখিত উদ্দেশ্যে ব্যবহার করি:">We use your information for the following purposes:</p>
+      <ul>
+        <li data-bn="নতুন অ্যাকাউন্ট তৈরি ও পরিচালনা করা।">Creating and managing accounts.</li>
+        <li data-bn="ব্যবহারকারীদের পরিচয় যাচাই করা।">Verifying user identity.</li>
+        <li data-bn="ব্যক্তিগত ও গ্রুপ চ্যাট পরিচালনা করা।">Running private and group chats.</li>
+        <li data-bn="ছবি, ভিডিও এবং ফাইল আদান-প্রদান করতে সহায়তা করা।">Supporting the exchange of photos, videos and files.</li>
+        <li data-bn="অ্যাকাউন্টের নিরাপত্তা নিশ্চিত করা।">Keeping accounts secure.</li>
+        <li data-bn="সন্দেহজনক লগইন ও অননুমোদিত কার্যক্রম শনাক্ত করা।">Detecting suspicious logins and unauthorised activity.</li>
+        <li data-bn="ব্যবহারকারীদের রিপোর্ট ও অভিযোগ পরিচালনা করা।">Handling user reports and complaints.</li>
+        <li data-bn="নতুন ফিচার উন্নয়ন ও পরিষেবার মান উন্নত করা।">Developing new features and improving the quality of our service.</li>
+      </ul>
+      <p data-bn="আমরা ব্যবহারকারীদের ব্যক্তিগত তথ্য অপ্রয়োজনীয়ভাবে ব্যবহার করি না।">We do not use your personal information unnecessarily.</p>
+    </section>
+
+    <section id="s4">
+      <h2 data-bn="৪. মেসেজের গোপনীয়তা ও এনক্রিপশন (Message Privacy & Encryption)">4. Message privacy and encryption</h2>
+      <p data-bn="ZapChat ব্যবহারকারীদের ব্যক্তিগত যোগাযোগের গোপনীয়তা রক্ষায় প্রতিশ্রুতিবদ্ধ।">ZapChat is committed to protecting the privacy of your personal communication.</p>
+      <p data-bn="আমাদের নিরাপত্তাব্যবস্থায়:">In our security setup:</p>
+      <ul>
+        <li data-bn="তথ্য সংরক্ষণের ক্ষেত্রে Encryption ব্যবহার করা হয়।">Encryption is used when data is stored.</li>
+        <li data-bn="তথ্য আদান-প্রদানের সময় Encryption ব্যবহার করা হয়।">Encryption is used when data is transmitted.</li>
+        <li data-bn="সমর্থিত ব্যক্তিগত যোগাযোগে End-to-End Encryption (E2EE) ব্যবহৃত হয়।">End-to-End Encryption (E2EE) is used for supported private communication.</li>
+        <li data-bn="ব্যবহারকারীদের ব্যক্তিগত মেসেজের অপব্যবহার করা আমাদের নীতি নয়।">Misusing users’ private messages is not our policy.</li>
+      </ul>
+      <p data-bn="End-to-End Encryption-এর মাধ্যমে সংশ্লিষ্ট যোগাযোগের বিষয়বস্তু কেবল অনুমোদিত প্রাপক ও প্রেরকের জন্য পাঠযোগ্য রাখার ব্যবস্থা করা হয়।">With End-to-End Encryption, the content of the relevant communication is kept readable only for the authorised sender and recipient.</p>
+      <p data-bn="তবে অ্যাকাউন্ট পরিচালনা, নিরাপত্তা, লগইন এবং পরিষেবা পরিচালনার জন্য কিছু প্রযুক্তিগত তথ্য প্রক্রিয়া হতে পারে।">However, some technical information may be processed for account management, security, login and running the service.</p>
+    </section>
+
+    <section id="s5">
+      <h2 data-bn="৫. অ্যাপের অনুমতি (Application Permissions)">5. App permissions</h2>
+      <p data-bn="ZapChat-এর বিভিন্ন ফিচার সঠিকভাবে পরিচালনার জন্য কিছু ডিভাইস অনুমতি প্রয়োজন হতে পারে।">Some device permissions may be needed for ZapChat’s features to work properly.</p>
+      <div class="perm">
+        <div><b data-bn="Camera Permission">Camera permission</b><span data-bn="ছবি তোলা এবং ছবি বা ভিডিও আপলোড করার জন্য।">To take photos and to upload photos or videos.</span></div>
+        <div><b data-bn="Microphone Permission">Microphone permission</b><span data-bn="ভয়েস মেসেজ রেকর্ড করার জন্য।">To record voice messages.</span></div>
+        <div><b data-bn="Photos & Videos Permission">Photos &amp; videos permission</b><span data-bn="ডিভাইস থেকে ছবি ও ভিডিও নির্বাচন এবং আপলোড করার জন্য।">To select and upload photos and videos from your device.</span></div>
+        <div><b data-bn="Storage & File Access">Storage &amp; file access</b><span data-bn="প্রয়োজনীয় ছবি ডাউনলোড এবং ফাইল সংক্রান্ত সুবিধা ব্যবহারের জন্য।">To download photos you need and to use file-related features.</span></div>
+        <div><b data-bn="Notification Permission">Notification permission</b><span data-bn="নতুন মেসেজ ও গুরুত্বপূর্ণ নোটিফিকেশন পাওয়ার জন্য।">To receive new messages and important notifications.</span></div>
+      </div>
+      <p data-bn="আমরা অনুমতিগুলো সংশ্লিষ্ট ফিচারের প্রয়োজন অনুযায়ী ব্যবহার করি।">We use each permission only as the related feature requires.</p>
+    </section>
+
+    <section id="s6">
+      <h2 data-bn="৬. তথ্য বিক্রি ও তৃতীয় পক্ষের বিজ্ঞাপন (Data Selling & Third-Party Advertising)">6. Data selling and third-party advertising</h2>
+      <div class="callout"><p><strong data-bn="ZapChat ব্যবহারকারীদের ব্যক্তিগত তথ্য বিক্রি করে না।">ZapChat does not sell users’ personal data.</strong></p></div>
+      <p data-bn="আমরা ব্যবহারকারীদের ব্যক্তিগত তথ্য বিজ্ঞাপনদাতাদের কাছে বিক্রি বা বিজ্ঞাপনের উদ্দেশ্যে ব্যবহার করি না।">We do not sell users’ personal information to advertisers or use it for advertising.</p>
+      <p data-bn="বর্তমানে আমরা তৃতীয় পক্ষের Advertising বা Analytics পরিষেবা ব্যবহার করি না।">We currently do not use any third-party advertising or analytics services.</p>
+      <p data-bn="ব্যবহারকারীদের ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা করা আমাদের অন্যতম প্রধান অঙ্গীকার।">Protecting the privacy of your personal information is one of our core commitments.</p>
+    </section>
+
+    <section id="s7">
+      <h2 data-bn="৭. তথ্য সংরক্ষণ (Data Storage)">7. Data storage</h2>
+      <p data-bn="ব্যবহারকারীদের প্রয়োজনীয় তথ্য আমাদের সার্ভারে সংরক্ষণ করা হয়।">Necessary user data is stored on our servers.</p>
+      <p data-bn="তথ্যের নিরাপত্তা নিশ্চিত করতে আমরা Encryption এবং অন্যান্য উপযুক্ত প্রযুক্তিগত নিরাপত্তাব্যবস্থা ব্যবহার করি।">To keep data secure, we use encryption and other suitable technical safeguards.</p>
+      <p data-bn="তথ্য কতদিন সংরক্ষণ করা হবে, তা সংশ্লিষ্ট পরিষেবা, অ্যাকাউন্টের অবস্থা, নিরাপত্তার প্রয়োজন এবং প্রযোজ্য আইন অনুযায়ী নির্ধারিত হবে।">How long data is kept depends on the service concerned, the status of the account, security needs and applicable law.</p>
+    </section>
+
+    <section id="s8">
+      <h2 data-bn="৮. অ্যাকাউন্ট মুছে ফেলার অধিকার (Account Deletion)">8. Right to delete your account</h2>
+      <p data-bn="ব্যবহারকারীরা যেকোনো সময় নিজেদের ZapChat অ্যাকাউন্ট মুছে ফেলার অনুরোধ করতে পারবেন।">You can request deletion of your ZapChat account at any time.</p>
+      <p data-bn="অ্যাকাউন্ট মুছে ফেলার পর সংশ্লিষ্ট ব্যক্তিগত তথ্য আমাদের নির্ধারিত ডিলিশন প্রক্রিয়া অনুযায়ী মুছে ফেলা হবে।">After your account is deleted, the related personal data will be removed under our defined deletion process.</p>
+      <p data-bn="তবে আইনগত বাধ্যবাধকতা, নিরাপত্তা বা বৈধ কারণে কিছু তথ্য নির্দিষ্ট সময় পর্যন্ত সংরক্ষিত থাকতে পারে।">However, some data may be kept for a limited period where required by law, for security, or for other legitimate reasons.</p>
+    </section>
+
+    <section id="s9">
+      <h2 data-bn="৯. ব্যবহারকারীর নিরাপত্তা (User Safety)">9. User safety</h2>
+      <p data-bn="ব্যবহারকারীদের নিরাপদ যোগাযোগ নিশ্চিত করার জন্য ZapChat-এ কিছু নিরাপত্তা সুবিধা রয়েছে।">To help keep communication safe, ZapChat offers a few safety features.</p>
+      <p data-bn="যেমন:">For example:</p>
+      <ul>
+        <li data-bn="অন্য ব্যবহারকারীকে Block করার সুবিধা।">The ability to block other users.</li>
+        <li data-bn="অনুপযুক্ত ব্যবহারকারীকে Report করার সুবিধা।">The ability to report inappropriate users.</li>
+        <li data-bn="অ্যাকাউন্টের লগইন ইতিহাস সংরক্ষণ।">Keeping a record of account login history.</li>
+        <li data-bn="সন্দেহজনক কার্যক্রম পর্যবেক্ষণ।">Monitoring suspicious activity.</li>
+        <li data-bn="অ্যাকাউন্টের নিরাপত্তা উন্নত করার ব্যবস্থা।">Measures to strengthen account security.</li>
+      </ul>
+      <p data-bn="আমরা প্ল্যাটফর্মে নিরাপদ ও সম্মানজনক পরিবেশ বজায় রাখতে কাজ করি।">We work to maintain a safe and respectful environment on the platform.</p>
+    </section>
+
+    <section id="s10">
+      <h2 data-bn="১০. শিশু ও কিশোর ব্যবহারকারী (Children & Teen Privacy)">10. Children and teen users</h2>
+      <p data-bn="ZapChat ব্যবহারের জন্য ব্যবহারকারীর ন্যূনতম বয়স ১৩ বছর।">The minimum age to use ZapChat is 13 years.</p>
+      <p data-bn="১৩ বছরের কম বয়সীদের জন্য এই পরিষেবা তৈরি করা হয়নি।">This service is not designed for children under 13.</p>
+      <p data-bn="প্রযোজ্য স্থানীয় আইন অনুযায়ী কোনো অঞ্চলে বেশি ন্যূনতম বয়স বা অভিভাবকের সম্মতি প্রয়োজন হলে সেই নিয়ম প্রযোজ্য হবে।">Where local law requires a higher minimum age or parental consent in a region, that rule will apply.</p>
+    </section>
+
+    <section id="s11">
+      <h2 data-bn="১১. ব্যবহারকারীর অধিকার (User Rights)">11. Your rights</h2>
+      <p data-bn="ZapChat ব্যবহারকারীরা তাদের ব্যক্তিগত তথ্যের বিষয়ে নিম্নলিখিত অধিকার রাখেন:">ZapChat users have the following rights over their personal information:</p>
+      <ul>
+        <li data-bn="নিজের প্রোফাইল তথ্য দেখা।">Viewing your profile information.</li>
+        <li data-bn="প্রোফাইল তথ্য পরিবর্তন করা।">Changing your profile information.</li>
+        <li data-bn="অ্যাকাউন্ট মুছে ফেলার অনুরোধ করা।">Requesting deletion of your account.</li>
+        <li data-bn="অন্য ব্যবহারকারীকে ব্লক করা।">Blocking other users.</li>
+        <li data-bn="অনুপযুক্ত কার্যক্রম রিপোর্ট করা।">Reporting inappropriate activity.</li>
+        <li data-bn="গোপনীয়তা সংক্রান্ত প্রশ্ন বা অভিযোগ জানানো।">Raising privacy-related questions or complaints.</li>
+      </ul>
+    </section>
+
+    <section id="s12">
+      <h2 data-bn="১২. তথ্যের নিরাপত্তা (Information Security)">12. Information security</h2>
+      <p data-bn="ব্যবহারকারীদের তথ্য অননুমোদিত প্রবেশ, পরিবর্তন, প্রকাশ বা অপব্যবহার থেকে সুরক্ষিত রাখতে আমরা উপযুক্ত প্রযুক্তিগত ও সাংগঠনিক ব্যবস্থা গ্রহণ করি।">We take suitable technical and organisational measures to protect your information from unauthorised access, alteration, disclosure or misuse.</p>
+      <p data-bn="তবে ইন্টারনেটের মাধ্যমে তথ্য আদান-প্রদান বা ডিজিটাল সংরক্ষণের কোনো পদ্ধতিই শতভাগ নিরাপদ হওয়ার নিশ্চয়তা দিতে পারে না।">However, no method of sending data over the internet or storing it digitally can guarantee 100% security.</p>
+    </section>
+
+    <section id="s13">
+      <h2 data-bn="১৩. ভবিষ্যৎ আপডেট (Future Updates)">13. Future updates</h2>
+      <p data-bn="ZapChat নিয়মিত উন্নত করা হবে এবং ভবিষ্যতে নতুন ফিচার যুক্ত হতে পারে।">ZapChat will be improved regularly and new features may be added in the future.</p>
+      <p data-bn="নতুন ফিচার বা পরিষেবার কারণে Privacy Policy-তে পরিবর্তন আনা হতে পারে।">New features or services may lead to changes in this Privacy Policy.</p>
+      <p data-bn="পরিবর্তন করা হলে এই পেজে সংশোধিত নীতিমালা প্রকাশ করা হবে এবং প্রয়োজন অনুযায়ী ব্যবহারকারীদের জানানো হবে।">If we make changes, the revised policy will be published on this page and users will be informed where necessary.</p>
+    </section>
+
+    <section id="s14">
+      <h2 data-bn="১৪. আমাদের সঙ্গে যোগাযোগ (Contact Us)">14. Contact us</h2>
+      <p data-bn="ZapChat-এর Privacy Policy, ব্যক্তিগত তথ্য, নিরাপত্তা অথবা গোপনীয়তা সংক্রান্ত যেকোনো প্রশ্ন, অভিযোগ বা সহায়তার জন্য আমাদের সঙ্গে যোগাযোগ করুন।">For any question, complaint or help about ZapChat’s Privacy Policy, personal information, security or privacy, please get in touch with us.</p>
+      <div class="contact">
+        <div><small data-bn="প্ল্যাটফর্ম">Platform</small><b>ZapChat</b></div>
+        <div><small data-bn="পরিচালনায়">Operated by</small><b>ZapZop Team</b></div>
+        <div><small data-bn="অফিশিয়াল ওয়েবসাইট">Official website</small><b><a href="https://zapfor.asf.run" target="_blank" rel="noopener">https://zapfor.asf.run</a></b></div>
+        <div><small data-bn="ইমেইল">Email</small><b><a href="mailto:zapzopteam@gmail.com">zapzopteam@gmail.com</a></b></div>
+      </div>
+      <p data-bn="আমরা ব্যবহারকারীদের গোপনীয়তা ও নিরাপত্তাকে সর্বোচ্চ গুরুত্ব দিয়ে থাকি।">We give the highest priority to our users’ privacy and security.</p>
+    </section>
+
+    <section id="s15">
+      <h2 data-bn="১৫. আমাদের প্রতিশ্রুতি (Our Commitment)">15. Our commitment</h2>
+      <div class="pledge">
+        <p data-bn="ZapChat বিশ্বাস করে যে ব্যক্তিগত যোগাযোগের অধিকার প্রত্যেক ব্যবহারকারীর রয়েছে।">ZapChat believes that every user has the right to private communication.</p>
+        <p data-bn="আমরা ব্যবহারকারীদের ব্যক্তিগত তথ্যের অপব্যবহার, অননুমোদিত প্রকাশ এবং তথ্য বিক্রির বিরুদ্ধে প্রতিশ্রুতিবদ্ধ।">We are committed to preventing the misuse and unauthorised disclosure of users’ personal information, and the sale of data.</p>
+        <p class="tag" data-bn="Your Privacy. Your Conversations. Your Trust.">Your Privacy. Your Conversations. Your Trust.</p>
+        <p class="sig">— ZapZop Team</p>
+      </div>
+    </section>
+
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="#dcfce7"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></span>ZapChat</a>
+        <p data-bn="Zapzop-এর তৈরি একটি দ্রুত ও আন্তরিক মেসেঞ্জার।">A fast, friendly messenger from Zapzop.</p>
+      </div>
+      <div class="links">
+        <div><b data-bn="এক্সপ্লোর">Explore</b><a href="index.html#features" data-bn="ফিচারসমূহ">Features</a><a href="index.html#screens" data-bn="স্ক্রিনশট">Screenshots</a><a href="index.html#faq" data-bn="প্রশ্নোত্তর">FAQ</a></div>
+        <div><b data-bn="আইনি">Legal</b><a href="#" data-link="privacy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</a><a href="#" data-link="terms" data-bn="শর্তাবলি">Terms &amp; Conditions</a></div>
+        <div><b data-bn="সহায়তা">Help</b><a href="#" data-link="support" data-bn="সাপোর্ট সেন্টার">Support Center</a><a href="#" data-link="download" data-bn="অ্যাপ ডাউনলোড করুন">Download app</a></div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr">2026</span> Zapzop<span data-bn="। সর্বস্বত্ব সংরক্ষিত।">. All rights reserved.</span></span>
+      <span data-bn="ZapChat, Zapzop-এর একটি পণ্য।">ZapChat is a product of Zapzop.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT YOUR LINKS HERE (same as index.html) ===== */
+const LINKS = {
+  download: "https://example.com/zapchat-demo-download",  // demo app download link (replace later)
+  privacy:  "/privacy-policy.html",                       // this page's URL
+  terms:    "/terms-and-conditions.html",                 // Terms & Conditions page URL
+  support:  "https://zapzop.asf.run/support"              // Support Center
+};
+const NEW_TAB = ["download", "support"];
+document.querySelectorAll("[data-link]").forEach(a => {
+  const k = a.dataset.link, url = LINKS[k];
+  if (url) a.setAttribute("href", url);
+  if (NEW_TAB.includes(k)) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+});
+
+/* ===== LANGUAGE: English default, Bengali text sits in each element's data-bn ===== */
+const items = [...document.querySelectorAll("[data-bn]")];
+items.forEach(el => { el.dataset.en = el.textContent; });
+const metaDesc = document.querySelector("meta[name=description]");
+const META = {
+  en: { title: document.title, desc: metaDesc.content },
+  bn: { title: "প্রাইভেসি পলিসি – ZapChat", desc: "ZapChat কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার, সংরক্ষণ ও সুরক্ষা করে তা জানুন। আপনার গোপনীয়তা, আপনার কথোপকথন, আপনার আস্থা।" }
+};
+const tocList = document.getElementById("tocList");
+function buildToc() {
+  tocList.textContent = "";
+  document.querySelectorAll(".doc h2").forEach(h => {
+    const a = document.createElement("a");
+    a.href = "#" + h.parentElement.id; a.textContent = h.textContent;
+    tocList.appendChild(a);
+  });
+}
+function setLang(l) {
+  document.documentElement.lang = l;
+  items.forEach(el => { el.textContent = l === "bn" ? el.dataset.bn : el.dataset.en; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.title = META[l].title; metaDesc.content = META[l].desc;
+  buildToc();
+  try { localStorage.setItem("zapchat-lang", l); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = "en"; try { saved = localStorage.getItem("zapchat-lang") || "en"; } catch (e) {}
+setLang(saved === "bn" ? "bn" : "en");
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Contents box: always open on desktop, collapsible on mobile */
+const toc = document.getElementById("toc"), wide = matchMedia("(min-width:901px)");
+const syncToc = () => { toc.open = wide.matches; };
+syncToc(); wide.addEventListener("change", syncToc);
+tocList.addEventListener("click", e => { if (e.target.closest("a") && !wide.matches) toc.open = false; });
+
+/* Highlight the section being read */
+const secs = document.querySelectorAll(".doc section");
+const io = new IntersectionObserver(es => {
+  es.forEach(en => {
+    if (en.isIntersecting) {
+      tocList.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-90px 0px -65% 0px" });
+secs.forEach(s => io.observe(s));
+
+/* 3-dot menu */
+const btn = document.getElementById("menuBtn"), drop = document.getElementById("menuDrop");
+const setMenu = open => { drop.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+btn.addEventListener("click", e => { e.stopPropagation(); setMenu(!drop.classList.contains("open")); });
+drop.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", e => { if (!drop.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setMenu(false); btn.focus(); } });
+</script>
+</body>
+</html>
