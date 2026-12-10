@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZapChat – Fast, private messaging by Zapzop</title>
+<meta name="description" content="ZapChat is a fast, friendly messenger for chats, voice notes, calls and groups. Download the app free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2315803d'/%3E%3Cpath d='M56 14 28 54h20l-4 32 28-40H52z' fill='%23dcfce7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --mint:#f1fcf5; --mint-2:#dcfce7; --leaf:#86efac; --green:#16a34a; --green-d:#15803d; --forest:#14532d;
+  --ink:#10231a; --muted:#52665b; --line:#e2efe7; --shadow:0 18px 50px -20px rgba(21,128,61,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:"Outfit","Hind Siliguri",system-ui,sans-serif;letter-spacing:-.02em}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3{letter-spacing:0;line-height:1.3}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.35rem}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--green-d);display:grid;place-items:center;flex:none}
+.logo svg{width:20px;height:20px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav>a{padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:500;font-size:.97rem}
+.nav>a:hover{background:var(--mint);color:var(--forest)}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-left:4px}
+.lang button{border:0;background:transparent;cursor:pointer;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.88rem;color:var(--muted);line-height:1.3}
+.lang button[aria-pressed=true]{background:var(--green-d);color:#fff}
+.menu{position:relative;margin-left:2px}
+.dots{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--forest)}
+.dots:hover,.dots[aria-expanded=true]{background:var(--mint-2)}
+.dots svg{width:20px;height:20px}
+.drop{position:absolute;right:0;top:52px;width:260px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;display:none}
+.drop.open{display:block;animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.drop a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-weight:500}
+.drop a:hover{background:var(--mint)}
+.drop svg{width:18px;height:18px;color:var(--green-d);flex:none}
+.drop hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+
+/* Hero */
+.hero{background:radial-gradient(900px 420px at 85% 0%,var(--mint-2),transparent 70%),var(--bg);padding:64px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.08;font-weight:800;color:var(--forest)}
+.lead{margin-top:18px;font-size:1.15rem;color:var(--muted);max-width:30em}
+.dl{margin-top:30px;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.dl-top{display:flex;align-items:center;gap:16px}
+.app-icon{width:76px;height:76px;border-radius:20px;background:linear-gradient(145deg,var(--green),var(--forest));display:grid;place-items:center;flex:none}
+.app-icon svg{width:40px;height:40px}
+.dl h3{font-size:1.5rem;line-height:1.2}
+.dl-top p{color:var(--muted);font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;background:var(--mint);border-radius:16px;padding:10px 0}
+.stat{text-align:center;padding:0 6px;white-space:nowrap}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:"Outfit","Hind Siliguri",sans-serif;font-size:1.08rem;color:var(--forest);line-height:1.3}
+.stat small{display:block;font-size:.76rem;color:var(--muted);line-height:1.3}
+.dl-btn{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border-radius:16px;background:var(--green-d);color:#fff;font-weight:600;font-size:1.05rem;transition:background .2s,transform .2s}
+.dl-btn:hover{background:var(--forest)}
+.dl-btn:active{transform:scale(.99)}
+.dl-btn svg{width:20px;height:20px}
+.note{margin-top:12px;font-size:.88rem;color:var(--muted)}
+
+/* Phones */
+.phone{width:250px;aspect-ratio:9/18.5;border:8px solid var(--ink);border-radius:36px;background:#fff;overflow:hidden;position:relative;box-shadow:var(--shadow);flex:none}
+.phone::before{content:"";position:absolute;top:6px;left:50%;translate:-50% 0;width:70px;height:16px;border-radius:99px;background:var(--ink);z-index:2}
+.screen{position:absolute;inset:0;padding:34px 12px 12px;display:flex;flex-direction:column;gap:8px;font-size:.78rem;background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.top{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:600}
+.av{width:30px;height:30px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;font-weight:700;color:var(--forest);font-size:.75rem;flex:none}
+.av.b{background:#bae6fd;color:#0c4a6e}.av.c{background:#fde68a;color:#78350f}.av.d{background:#fbcfe8;color:#831843}
+.b-in,.b-out{max-width:78%;padding:8px 11px;border-radius:16px;line-height:1.35}
+.b-in{background:var(--mint);border-bottom-left-radius:4px}
+.b-out{background:var(--green-d);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.row{display:flex;align-items:center;gap:9px;padding:6px 0}
+.row small{display:block;color:var(--muted);font-size:.7rem}
+.row b{font-size:.8rem}
+.row i{margin-left:auto;font-style:normal;background:var(--green);color:#fff;border-radius:99px;font-size:.65rem;padding:1px 7px}
+.input{margin-top:auto;border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted)}
+.hero-phones{position:relative;height:520px;display:grid;place-items:center}
+.hero-phones .phone:first-child{position:absolute;left:4%;top:60px;rotate:-6deg;scale:.9}
+.hero-phones .phone:last-child{position:absolute;right:4%;top:0;rotate:4deg}
+
+/* Sections */
+section{padding:88px 0}
+.head{max-width:36em;margin-bottom:44px}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.15;color:var(--forest)}
+.head p{margin-top:12px;color:var(--muted);font-size:1.08rem}
+.feat{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.feat .head{position:sticky;top:110px;margin:0}
+.item{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--mint-2);display:grid;place-items:center;flex:none;color:var(--green-d)}
+.ico svg{width:24px;height:24px}
+.item h3{font-size:1.2rem}
+.item p{color:var(--muted);margin-top:2px}
+.shots{background:var(--mint)}
+.shot-row{display:flex;gap:28px;overflow-x:auto;padding:10px 4px 30px;scroll-snap-type:x mandatory}
+.shot-row figure{scroll-snap-align:center;text-align:center;flex:none}
+.shot-row figcaption{margin-top:14px;font-weight:600;color:var(--forest)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:22px;padding:26px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green-d);color:#fff;font-family:Outfit,sans-serif;font-weight:700;margin-bottom:14px}
+.step h3{font-size:1.2rem}.step p{color:var(--muted)}
+.faq{max-width:760px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--green-d);transition:rotate .2s}
+details[open] summary::after{rotate:45deg}
+details p{margin-top:10px;color:var(--muted)}
+.cta{background:var(--forest);color:#fff;border-radius:32px;padding:56px 32px;text-align:center}
+.cta h2{color:#fff}.cta p{color:#bbf7d0;margin:12px 0 26px;font-size:1.1rem}
+.cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--leaf);color:var(--forest);padding:15px 30px;border-radius:16px;font-weight:700;font-size:1.05rem}
+.cta .btn:hover{background:#bbf7d0}
+.cta svg{width:20px;height:20px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:44px 0 30px;margin-top:40px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot p{color:var(--muted);max-width:22em;margin-top:10px}
+.links{display:flex;gap:44px;flex-wrap:wrap}
+.links div{display:flex;flex-direction:column;gap:8px}
+.links b{font-family:Outfit,"Hind Siliguri",sans-serif;color:var(--forest)}
+.links a{color:var(--muted)}.links a:hover{color:var(--green-d)}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:900px){
+  .nav>a{display:none}
+  .hero .wrap,.feat{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .hero-phones{height:480px}
+  .feat .head{position:static}
+  .steps{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (max-width:400px){
+  .brand{font-size:1.2rem}
+  .lang button{padding:6px 9px;font-size:.82rem}
+  .stat{padding:0 3px}
+  .stat b{font-size:.98rem}
+  .stat small{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#home" class="brand" aria-label="ZapChat home">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="#dcfce7"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></span>
+      ZapChat
+    </a>
+    <div class="nav">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#screens" data-i18n="nav_screens">Screenshots</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#download" data-i18n="nav_download">Download</a>
+
+      <!-- Language toggle: English is the default -->
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bn" aria-pressed="false">বাং</button>
+      </div>
+
+      <div class="menu">
+        <button class="dots" id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+        <nav class="drop" id="menuDrop" aria-label="More">
+          <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10H3z"/></svg><span data-i18n="m_home">Home</span></a>
+          <a href="#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span data-i18n="nav_features">Features</span></a>
+          <a href="#screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/></svg><span data-i18n="nav_screens">Screenshots</span></a>
+          <a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg><span data-i18n="nav_faq">FAQ</span></a>
+          <a href="#download" data-link="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span data-i18n="dl_app">Download app</span></a>
+          <a href="#" data-link="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/></svg><span data-i18n="support">Support Center</span></a>
+          <hr>
+          <a href="#" data-link="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span data-i18n="privacy">Privacy Policy</span></a>
+          <a href="#" data-link="terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg><span data-i18n="terms">Terms &amp; Conditions</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<div class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1 data-i18n="h1">Chat at the speed of a spark.</h1>
+      <p class="lead" data-i18n="lead">ZapChat puts your messages, voice notes, calls and group chats in one clean, quick app. Light on your phone, easy on your eyes, private by design.</p>
+
+      <div class="dl" id="download">
+        <div class="dl-top">
+          <div class="app-icon"><svg viewBox="0 0 24 24" fill="#dcfce7"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></div>
+          <div>
+            <h3>ZapChat</h3>
+            <p data-i18n="version">Version 2.1</p>
+          </div>
+        </div>
+        <!-- App info in one line (edit the numbers here) -->
+        <div class="stats">
+          <div class="stat"><b data-i18n="s1v">70+</b><small data-i18n="s1l">Downloads</small></div>
+          <div class="stat"><b data-i18n="s2v">73+ MB</b><small data-i18n="s2l">App size</small></div>
+          <div class="stat"><b data-i18n="s3v">Dec</b><small data-i18n="s3l">Last update</small></div>
+        </div>
+        <a class="dl-btn" data-link="download" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
+          <span data-i18n="dl_app">Download app</span>
+        </a>
+      </div>
+      <p class="note" data-i18n="note">Free to use. No ads between your messages.</p>
+    </div>
+
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="top"><span class="av b">M</span>Maya</div>
+        <div class="b-in">Are we still on for tonight?</div>
+        <div class="b-out">Yes! Sending the location now</div>
+        <div class="b-in">Perfect, see you there</div>
+        <div class="input">Type a message…</div>
+      </div></div>
+      <div class="phone"><div class="screen">
+        <div class="top"><span class="av">Z</span>Chats</div>
+        <div class="row"><span class="av b">M</span><div><b>Maya</b><small>See you there</small></div><i>2</i></div>
+        <div class="row"><span class="av c">F</span><div><b>Family</b><small>Dad: Dinner at 8</small></div></div>
+        <div class="row"><span class="av d">R</span><div><b>Rafi</b><small>Voice note · 0:24</small></div><i>1</i></div>
+        <div class="row"><span class="av">T</span><div><b>Team Spark</b><small>Design is ready</small></div></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<section id="features">
+  <div class="wrap feat">
+    <div class="head">
+      <h2 data-i18n="f_h">Everything you need to stay in touch.</h2>
+      <p data-i18n="f_p">The basics done beautifully, plus the little extras that make talking to people feel natural.</p>
+    </div>
+    <div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><div><h3 data-i18n="f1t">Instant messaging</h3><p data-i18n="f1d">Messages arrive in a blink, with clear sent, delivered and seen ticks so you always know where things stand.</p></div></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><h3 data-i18n="f2t">Voice and video calls</h3><p data-i18n="f2d">Start a clear call with one tap, whether it’s a quick hello or a long catch-up.</p></div></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><div><h3 data-i18n="f3t">Groups that stay organised</h3><p data-i18n="f3d">Create rooms for family, friends or teams. Mention people, pin what matters and let admins keep things tidy.</p></div></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg></span><div><h3 data-i18n="f4t">Photos, files and voice notes</h3><p data-i18n="f4d">Share moments and documents in a couple of taps, or just say it out loud with a voice note.</p></div></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></span><div><h3 data-i18n="f5t">Reactions, replies and stickers</h3><p data-i18n="f5d">Answer a message with a tap, reply to a specific line, or let a sticker say what words can’t.</p></div></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3 data-i18n="f6t">Private by design</h3><p data-i18n="f6d">Your conversations are protected and you decide who can reach you, with app lock for extra peace of mind.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Screenshots -->
+<section class="shots" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="sc_h">A look inside ZapChat.</h2>
+      <p data-i18n="sc_p">Simple screens, generous spacing and nothing in the way of the conversation.</p>
+    </div>
+    <div class="shot-row">
+      <!--
+        SCREENSHOTS: these are demo PNGs from the "images" folder.
+        • Replace a file (keep the same name) or change the src to your own image.
+        • To add one, copy a whole <figure>…</figure> block below.
+        • To remove one, delete its <figure>…</figure> block.
+        Best image size: about 720 × 1480 px (portrait phone screenshot).
+      -->
+      <figure><div class="phone"><div class="screen"><img src="images/screenshot-1.png" alt="ZapChat chats screen" loading="lazy"></div></div><figcaption data-i18n="c1">Your chats</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="images/screenshot-2.png" alt="ZapChat conversation screen" loading="lazy"></div></div><figcaption data-i18n="c2">One-to-one chat</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="images/screenshot-3.png" alt="ZapChat call screen" loading="lazy"></div></div><figcaption data-i18n="c3">Calls</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section>
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="st_h">Up and running in a minute.</h2></div>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="st1t">Download the app</h3><p data-i18n="st1d">Grab ZapChat using the download button at the top of this page.</p></div>
+      <div class="step"><h3 data-i18n="st2t">Confirm your number</h3><p data-i18n="st2d">Enter your phone number, add the code we send you and pick a name.</p></div>
+      <div class="step"><h3 data-i18n="st3t">Say hello</h3><p data-i18n="st3d">Find your contacts, start a chat or build a group and you’re in.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="q_h">Questions, answered.</h2></div>
+    <div class="faq">
+      <details><summary data-i18n="q1">Is ZapChat free?</summary><p data-i18n="a1">Yes. Downloading the app and chatting with friends costs nothing.</p></details>
+      <details><summary data-i18n="q2">Can I make calls as well as send messages?</summary><p data-i18n="a2">Yes. You can place voice and video calls straight from any chat.</p></details>
+      <details><summary data-i18n="q3">Is my data private?</summary><p data-i18n="a3">Privacy is built in. Read our Privacy Policy from the menu at the top of the page to see exactly what we collect and why.</p></details>
+      <details><summary data-i18n="q4">How do I get help?</summary><p data-i18n="a4">Open the menu in the top corner and choose Support Center. We’ll get back to you as soon as we can.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2 data-i18n="cta_h">Your next conversation is one tap away.</h2>
+      <p data-i18n="cta_p">Join ZapChat and bring your people together.</p>
+      <a class="btn" data-link="download" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span data-i18n="dl_app">Download app</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#home" class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="#dcfce7"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></span>ZapChat</a>
+        <p data-i18n="foot_p">A fast, friendly messenger from Zapzop.</p>
+      </div>
+      <div class="links">
+        <div><b data-i18n="fx">Explore</b><a href="#features" data-i18n="nav_features">Features</a><a href="#screens" data-i18n="nav_screens">Screenshots</a><a href="#faq" data-i18n="nav_faq">FAQ</a></div>
+        <div><b data-i18n="fl">Legal</b><a href="#" data-link="privacy" data-i18n="privacy">Privacy Policy</a><a href="#" data-link="terms" data-i18n="terms">Terms &amp; Conditions</a></div>
+        <div><b data-i18n="fh">Help</b><a href="#" data-link="support" data-i18n="support">Support Center</a><a href="#" data-link="download" data-i18n="dl_app">Download app</a></div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr">2026</span> Zapzop<span data-i18n="rights">. All rights reserved.</span></span>
+      <span data-i18n="prod">ZapChat is a product of Zapzop.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT YOUR LINKS HERE =====
+   Every element with data-link="..." uses these. */
+const LINKS = {
+  download: "https://example.com/zapchat-demo-download",  // demo app download link (replace later)
+  privacy:  "/privacy-policy.html",                       // your Privacy Policy page URL
+  terms:    "/terms-and-conditions.html",                 // your Terms & Conditions page URL
+  support:  "https://zapzop.asf.run/support"              // Support Center
+};
+const NEW_TAB = ["download", "support"];
+document.querySelectorAll("[data-link]").forEach(a => {
+  const k = a.dataset.link, url = LINKS[k];
+  if (url) a.setAttribute("href", url);
+  if (NEW_TAB.includes(k)) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+});
+
+/* ===== LANGUAGE (English default / Bengali) =====
+   English text is read from the page itself; only Bengali is listed here. */
+const BN = {
+  nav_features:"ফিচারসমূহ", nav_screens:"স্ক্রিনশট", nav_faq:"প্রশ্নোত্তর", nav_download:"ডাউনলোড",
+  m_home:"হোম", dl_app:"অ্যাপ ডাউনলোড করুন", support:"সাপোর্ট সেন্টার", privacy:"প্রাইভেসি পলিসি", terms:"শর্তাবলি",
+  h1:"স্পার্কের গতিতে চ্যাট করুন।",
+  lead:"ZapChat-এ আপনার মেসেজ, ভয়েস নোট, কল আর গ্রুপ চ্যাট থাকে একটাই পরিচ্ছন্ন ও দ্রুত অ্যাপে। ফোনে হালকা, চোখে আরামদায়ক, আর শুরু থেকেই প্রাইভেসি-বান্ধব।",
+  version:"ভার্সন ২.১",
+  s1v:"৭০+", s1l:"ডাউনলোড", s2v:"৭৩+ এমবি", s2l:"অ্যাপের সাইজ", s3v:"ডিসেম্বর", s3l:"শেষ আপডেট",
+  note:"সম্পূর্ণ ফ্রি। মেসেজের মাঝে কোনো বিজ্ঞাপন নেই।",
+  f_h:"যোগাযোগে থাকার সবকিছু এক জায়গায়।",
+  f_p:"দরকারি সব ফিচার সুন্দরভাবে, সঙ্গে ছোট ছোট এক্সট্রা যা কথা বলাকে আরও স্বাভাবিক করে।",
+  f1t:"ইনস্ট্যান্ট মেসেজিং", f1d:"মেসেজ পৌঁছে যায় পলকেই। সেন্ট, ডেলিভারড ও সিন টিক দেখে সহজেই বুঝবেন মেসেজের অবস্থা।",
+  f2t:"ভয়েস ও ভিডিও কল", f2d:"এক ট্যাপেই পরিষ্কার কল শুরু করুন, ছোট্ট হ্যালো হোক বা লম্বা আড্ডা।",
+  f3t:"গোছানো গ্রুপ চ্যাট", f3d:"পরিবার, বন্ধু বা টিমের জন্য গ্রুপ খুলুন। কাউকে মেনশন করুন, জরুরি মেসেজ পিন করুন, আর অ্যাডমিনরা সবকিছু গুছিয়ে রাখুক।",
+  f4t:"ছবি, ফাইল ও ভয়েস নোট", f4d:"কয়েক ট্যাপেই মুহূর্ত ও ডকুমেন্ট শেয়ার করুন, অথবা ভয়েস নোটে মুখে বলেই দিন।",
+  f5t:"রিঅ্যাকশন, রিপ্লাই ও স্টিকার", f5d:"এক ট্যাপে রিঅ্যাক্ট করুন, নির্দিষ্ট মেসেজে রিপ্লাই দিন, কিংবা স্টিকারে বলে দিন যা কথায় বলা যায় না।",
+  f6t:"শুরু থেকেই প্রাইভেট", f6d:"আপনার কথোপকথন সুরক্ষিত, কে যোগাযোগ করতে পারবে তা আপনিই ঠিক করেন। সঙ্গে অ্যাপ লক তো আছেই।",
+  sc_h:"ZapChat-এর ভেতরে এক নজর।", sc_p:"সহজ স্ক্রিন, খোলামেলা ডিজাইন, আর কথোপকথনের পথে কোনো বাধা নেই।",
+  c1:"আপনার চ্যাট", c2:"ব্যক্তিগত চ্যাট", c3:"কল",
+  st_h:"এক মিনিটেই শুরু করুন।",
+  st1t:"অ্যাপ ডাউনলোড করুন", st1d:"পেজের উপরের ডাউনলোড বাটন থেকে ZapChat নামিয়ে নিন।",
+  st2t:"নম্বর যাচাই করুন", st2d:"ফোন নম্বর দিন, আমাদের পাঠানো কোডটি বসান আর একটি নাম বেছে নিন।",
+  st3t:"শুরু হোক আড্ডা", st3d:"কন্টাক্ট খুঁজুন, চ্যাট শুরু করুন বা গ্রুপ বানান, ব্যস!",
+  q_h:"আপনার প্রশ্ন, আমাদের উত্তর।",
+  q1:"ZapChat কি ফ্রি?", a1:"হ্যাঁ। অ্যাপ নামানো এবং বন্ধুদের সঙ্গে চ্যাট করতে কোনো খরচ নেই।",
+  q2:"মেসেজের পাশাপাশি কল করা যায়?", a2:"হ্যাঁ। যেকোনো চ্যাট থেকেই সরাসরি ভয়েস ও ভিডিও কল করতে পারবেন।",
+  q3:"আমার তথ্য কি নিরাপদ?", a3:"প্রাইভেসি আমাদের ডিজাইনেরই অংশ। আমরা কী তথ্য নিই ও কেন, তা জানতে পেজের উপরের মেনু থেকে প্রাইভেসি পলিসি পড়ুন।",
+  q4:"সাহায্য কীভাবে পাব?", a4:"উপরের কোণের মেনু খুলে সাপোর্ট সেন্টার বেছে নিন। আমরা যত দ্রুত সম্ভব সাড়া দেব।",
+  cta_h:"আপনার পরের আড্ডা মাত্র এক ট্যাপ দূরে।", cta_p:"ZapChat-এ আসুন, আপনার মানুষদের এক জায়গায় আনুন।",
+  foot_p:"Zapzop-এর তৈরি একটি দ্রুত ও আন্তরিক মেসেঞ্জার।",
+  fx:"এক্সপ্লোর", fl:"আইনি", fh:"সহায়তা",
+  rights:"। সর্বস্বত্ব সংরক্ষিত।", prod:"ZapChat, Zapzop-এর একটি পণ্য।"
+};
+const EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] = el.textContent; });
+const META = {
+  en: { title: document.title, desc: document.querySelector('meta[name=description]').content },
+  bn: { title: "ZapChat – দ্রুত ও প্রাইভেট মেসেজিং | Zapzop", desc: "ZapChat একটি দ্রুত ও আন্তরিক মেসেঞ্জার: চ্যাট, ভয়েস নোট, কল আর গ্রুপ এক অ্যাপেই। ফ্রি ডাউনলোড করুন।" }
+};
+function setLang(l) {
+  const dict = l === "bn" ? BN : EN;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = dict[el.dataset.i18n]; if (v != null) el.textContent = v;
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.title = META[l].title;
+  document.querySelector('meta[name=description]').content = META[l].desc;
+  try { localStorage.setItem("zapchat-lang", l); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = "en"; try { saved = localStorage.getItem("zapchat-lang") || "en"; } catch (e) {}
+if (saved === "bn") setLang("bn");
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* 3-dot menu */
+const btn = document.getElementById("menuBtn"), drop = document.getElementById("menuDrop");
+const setMenu = open => { drop.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+btn.addEventListener("click", e => { e.stopPropagation(); setMenu(!drop.classList.contains("open")); });
+drop.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", e => { if (!drop.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setMenu(false); btn.focus(); } });
+</script>
+</body>
+</html>
